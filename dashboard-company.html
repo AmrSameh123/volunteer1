@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Company Dashboard - VolunteerHub</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+    <div class="container">
+      <a class="navbar-brand" href="dashboard-company.html">VolunteerHub</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><span class="nav-link text-white" id="userName">Hello, Company</span></li>
+          <li class="nav-item"><a class="nav-link" href="#" onclick="logout()">Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm p-4 sticky-top" style="top: 1rem;">
+          <h4 class="fw-bold mb-3">Post New Opportunity</h4>
+          <form id="opportunityForm">
+            <div class="mb-3">
+              <label class="form-label">Title</label>
+              <input type="text" class="form-control" id="oppTitle" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Description</label>
+              <textarea class="form-control" id="oppDescription" rows="3" required></textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Required Skills (CSV)</label>
+              <input type="text" class="form-control" id="oppSkills" placeholder="Skill1, Skill2">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Location</label>
+              <input type="text" class="form-control" id="oppLocation">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Estimated Hours</label>
+              <input type="number" class="form-control" id="oppHours" value="0">
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Create Opportunity</button>
+          </form>
+        </div>
+      </div>
+      <div class="col-md-8">
+        <h3 class="fw-bold mb-3">Your Volunteering Projects</h3>
+        <div id="companyOpportunities" class="row"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="applicantsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Applicants for <span id="modalOppTitle">Project</span></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="bg-light">
+                <tr>
+                  <th>Student Name</th>
+                  <th>Skills</th>
+                  <th>Email</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="applicantList"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/company.js"></script>
+</body>
+</html>

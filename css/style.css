@@ -1,0 +1,40 @@
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.navbar {
+  margin-bottom: 2rem;
+}
+
+.card {
+  border: none;
+  border-radius: 12px;
+}
+
+.shadow-lg {
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.1) !important;
+}
+
+.btn-primary {
+  padding: 0.75rem 1.5rem;
+  font-weight: 500;
+}
+
+.nav-link.btn {
+  padding: 0.5rem 1rem !important;
+}
+
+.dashboard-card {
+  transition: transform 0.2s;
+  cursor: pointer;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-5px);
+}
+
+footer {
+  margin-top: auto;
+}

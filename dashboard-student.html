@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard - VolunteerHub</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+    <div class="container">
+      <a class="navbar-brand" href="dashboard-student.html">VolunteerHub</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><span class="nav-link text-white" id="userName">Hello, Student</span></li>
+          <li class="nav-item"><a class="nav-link" href="#" onclick="logout()">Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="row">
+      <!-- Profile Section -->
+      <div class="col-md-3 mb-4">
+        <div class="card shadow-sm p-4 sticky-top" style="top: 1rem;">
+          <h4 class="fw-bold mb-3">My Profile</h4>
+          <form id="profileForm">
+            <div class="mb-3">
+              <label class="form-label">Name</label>
+              <input type="text" class="form-control" id="profileName" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Skills (CSV)</label>
+              <input type="text" class="form-control" id="profileSkills" placeholder="Skill1, Skill2">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Bio</label>
+              <textarea class="form-control" id="profileBio" rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm w-100">Update Profile</button>
+          </form>
+          <hr>
+          <h5 class="fw-bold mb-3">My Certificates</h5>
+          <div id="certificateList" class="list-group list-group-flush">
+            <!-- Certificates will be loaded here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="col-md-9">
+        <!-- Tabs -->
+        <ul class="nav nav-pills mb-4" id="dashboardTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="opp-tab" data-bs-toggle="pill" data-bs-target="#opportunities" type="button">Opportunities</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="apps-tab" data-bs-toggle="pill" data-bs-target="#applications" type="button">My Applications</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="recommend-tab" data-bs-toggle="pill" data-bs-target="#recommendations" type="button">Recommended</button>
+          </li>
+        </ul>
+
+        <div class="tab-content">
+          <div class="tab-pane fade show active" id="opportunities" role="tabpanel">
+            <h3 class="fw-bold mb-3">Available Opportunities</h3>
+            <div id="opportunityList" class="row"></div>
+          </div>
+          <div class="tab-pane fade" id="applications" role="tabpanel">
+            <h3 class="fw-bold mb-3">My Applications</h3>
+            <div class="table-responsive bg-white rounded shadow-sm">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light">
+                  <tr>
+                    <th>Opportunity</th>
+                    <th>Company</th>
+                    <th>Date Applied</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="applicationList"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="recommendations" role="tabpanel">
+            <h3 class="fw-bold mb-3">Tailored for You</h3>
+            <div id="recommendationList" class="row"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/student.js"></script>
+</body>
+</html>
